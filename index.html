@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aishu, hot chocolate?</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6d9c4;--cocoa:#5a2e1c;--cream:#fff6ec;--pink:#e86a7e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#fbe9dc,var(--bg));color:var(--cocoa);font:17px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;text-align:center;padding:20px}
+.card{max-width:520px;width:100%}
+h1{font:700 clamp(30px,7vw,46px)/1.1 Fredoka,sans-serif;margin:10px 0 8px}
+p{margin:0 0 28px;font-size:18px}
+svg{width:min(240px,60vw);height:auto}
+.steam path{stroke:#c9a48d;stroke-width:5;fill:none;stroke-linecap:round;animation:rise 2.4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.6s}.steam path:nth-child(3){animation-delay:1.2s}
+@keyframes rise{0%{opacity:0;transform:translateY(10px)}50%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.btns{display:flex;gap:16px;justify-content:center;align-items:center;min-height:60px}
+button{font:700 19px Fredoka,sans-serif;border:0;border-radius:999px;padding:14px 34px;cursor:pointer;transition:transform .15s}
+button:focus-visible{outline:3px solid var(--cocoa);outline-offset:3px}
+#yes{background:var(--pink);color:#fff;box-shadow:0 6px 0 #b84a5c}
+#yes:active{transform:translateY(3px)}
+#no{background:var(--cream);color:var(--cocoa);position:relative}
+#done{display:none}
+.heart{position:fixed;font-size:24px;color:var(--pink);pointer-events:none;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="card" id="ask">
+  <svg viewBox="0 0 200 190" aria-hidden="true">
+    <g class="steam"><path d="M70 50c-10-15 10-22 0-38"/><path d="M100 50c-10-15 10-22 0-38"/><path d="M130 50c-10-15 10-22 0-38"/></g>
+    <path d="M150 85h12a22 22 0 0 1 0 44h-14" fill="none" stroke="#e86a7e" stroke-width="12"/>
+    <path d="M40 65h120l-10 95a20 20 0 0 1-20 18H70a20 20 0 0 1-20-18z" fill="#e86a7e"/>
+    <ellipse cx="100" cy="67" rx="60" ry="10" fill="#5a2e1c"/>
+    <circle cx="82" cy="64" r="9" fill="#fff6ec"/><circle cx="104" cy="61" r="8" fill="#fff6ec"/><circle cx="120" cy="66" r="7" fill="#fff6ec"/>
+    <path d="M100 135c-14-10-22-17-22-26a10 10 0 0 1 22-3 10 10 0 0 1 22 3c0 9-8 16-22 26z" fill="#fff6ec"/>
+  </svg>
+  <h1>Aishu, will you go on a hot chocolate date with me?</h1>
+  <p>Warm mugs, marshmallows, and good conversation.</p>
+  <div class="btns"><button id="yes">Yes!</button><button id="no">No</button></div>
+</div>
+<div class="card" id="done">
+  <svg viewBox="0 0 200 190" aria-hidden="true">
+    <path d="M100 170C40 125 15 95 15 62a40 40 0 0 1 85-18 40 40 0 0 1 85 18c0 33-25 63-85 108z" fill="#e86a7e"/>
+  </svg>
+  <h1>Yay! It's a date.</h1>
+  <p>Can't wait. The hot chocolate is on me.</p>
+</div>
+<script>
+{
+  const no=document.getElementById('no'),yes=document.getElementById('yes');
+  const lines=['No','Are you sure?','Really sure?','Think again!','Extra marshmallows?','Pretty please?','Okay, try Yes'];
+  let n=0,s=1;
+  const dodge=()=>{
+    n=Math.min(n+1,lines.length-1);no.textContent=lines[n];
+    s+=.15;yes.style.transform=`scale(${s})`;
+    const x=(Math.random()-.5)*Math.min(innerWidth*.7,320),y=(Math.random()-.5)*160;
+    no.style.transform=`translate(${x}px,${y}px)`;
+  };
+  no.addEventListener('mouseenter',dodge);
+  no.addEventListener('click',e=>{e.preventDefault();dodge()});
+  yes.addEventListener('click',()=>{
+    document.getElementById('ask').style.display='none';
+    document.getElementById('done').style.display='block';
+    for(let i=0;i<40;i++){
+      const h=document.createElement('div');h.className='heart';h.textContent='\u2665';
+      h.style.left=Math.random()*100+'vw';h.style.top='-30px';
+      h.style.animationDelay=Math.random()*1.5+'s';h.style.fontSize=16+Math.random()*24+'px';
+      document.body.appendChild(h);setTimeout(()=>h.remove(),5000);
+    }
+  });
+}
+</script>
+</body>
+</html>
